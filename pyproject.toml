@@ -14,7 +14,7 @@ dev = [
     "pytest",
     "pytest-bdd",
     "syrupy",
-    "ruff",
+    "ruff>=0.17.5",
     "pyright",
     "pytest-timeout",
     "pytest-xdist",
@@ -69,14 +69,14 @@ select = [
     "C90",
     "PLR",
     "modified-iterating-set",
-    "no-classmethod-decorator",
-    "no-staticmethod-decorator",
+    "non-decorator-classmethod",
+    "non-decorator-staticmethod",
     "too-many-locals",
     "too-many-boolean-expressions",
     "too-many-nested-blocks",
     "non-augmented-assignment",
     "literal-membership",
-    "no-self-use",
+    "unused-self",
     "unnecessary-lambda",
     "none-not-at-end-of-union",
     "class-with-mixed-type-vars",
@@ -85,13 +85,13 @@ select = [
     "property-without-return",
 ]
 extend-ignore = [
-    "incorrect-blank-line-before-class",  # Conflicts with D211; prefer enforcing no blank line before class docstring.
-    "multi-line-summary-second-line",  # Conflicts with D212; keep summary on the first line.
+    "incorrect-blank-line-before-class-docstring",  # Conflicts with D211; prefer enforcing no blank line before class docstring.
+    "multiline-docstring-summary-on-first-line",  # Conflicts with D212; keep summary on the first line.
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"**/test_*.py" = ["assert", "too-many-arguments", "magic-value-comparison"]
-"tests/**" = ["D", "assert", "suspicious-subprocess-import", "subprocess-without-shell-equals-true", "start-process-with-partial-path", "too-many-arguments", "magic-value-comparison", "typing-only-standard-library-import"]
+"**/test_*.py" = ["assert", "too-many-parameters", "magic-value-comparison"]
+"tests/**" = ["D", "assert", "suspicious-subprocess-import", "subprocess-without-shell-equals-true", "start-process-with-partial-path", "too-many-parameters", "magic-value-comparison", "typing-only-standard-library-import"]
 
 [tool.ruff.lint.flake8-import-conventions]
 # Declare the banned `from` imports.
