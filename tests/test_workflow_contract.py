@@ -79,7 +79,7 @@ def _mutation_job(workflow: dict[object, object]) -> dict[object, object]:
     """Return the calling job."""
     jobs = _as_mapping(workflow.get("jobs"), "the workflow must declare jobs")
     assert jobs, "the workflow must declare at least one job"
-    assert "mutation" in jobs, f"expected a 'mutation' job, found {sorted(jobs)}"
+    assert "mutation" in jobs, f"expected a 'mutation' job, found {list(jobs)}"
     return _as_mapping(jobs["mutation"], "jobs.mutation must be a mapping")
 
 
