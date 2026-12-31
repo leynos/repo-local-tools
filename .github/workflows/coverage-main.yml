@@ -60,7 +60,6 @@ jobs:
           output-path: coverage.xml
           format: cobertura
           python-source: ./repo_local_tools
-          pytest-workers: ''
           with-ratchet: 'true'
 
       # Whether the token is set, as a plain output. The expression is
