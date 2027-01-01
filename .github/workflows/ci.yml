@@ -45,7 +45,7 @@ jobs:
       - name: Install mdtablefix
         # `make check-fmt` runs `mdtablefix --check --git --include-untracked`;
         # this pins the version the estate formats with.
-        uses: leynos/shared-actions/.github/actions/install-mdtablefix@20f4777cfc7619634408ce15b3761ec1f244d7ef
+        uses: leynos/shared-actions/.github/actions/install-mdtablefix@3e21549e6c0408ab39c692fd46ab25e14cbc5071
         with:
           version: "0.6.1"
 
@@ -63,7 +63,7 @@ jobs:
           globs: '**/*.md'
 
       - name: Install the YAML lint tools
-        uses: leynos/shared-actions/.github/actions/install-yaml-lint@20f4777cfc7619634408ce15b3761ec1f244d7ef
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@3e21549e6c0408ab39c692fd46ab25e14cbc5071
       - name: Run ruff
         run: make lint
 
@@ -80,7 +80,7 @@ jobs:
       # earlier Slipcover step measured.
       - name: Generate coverage
         if: github.event_name == 'pull_request'
-        uses: leynos/shared-actions/.github/actions/generate-coverage@20f4777cfc7619634408ce15b3761ec1f244d7ef
+        uses: leynos/shared-actions/.github/actions/generate-coverage@3e21549e6c0408ab39c692fd46ab25e14cbc5071
         with:
           language: python
           output-path: coverage.xml
